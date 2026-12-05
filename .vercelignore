@@ -1,0 +1,28 @@
+# Keep internal files out of the public deployment. Root-anchored.
+# Verified 2026-12-05: no html/css/js/xml references any path below.
+
+# Internal docs, audits, agent prompts, handoffs
+/*.md
+/*.pdf
+/*.docx
+/*.skill
+
+# Dev/test tooling
+/tests/
+/tools/
+
+# Imagery handoff + raw client uploads (site uses /assets/img only)
+/antigravity-handoff/
+/assets/client-assets/
+
+# Local working dirs (untracked, but covered for `vercel deploy` from disk)
+/internal/
+/memory/
+/drafts/
+/reviews/
+/tmp/
+/_to_delete/
+/RGVCS/
+/services/
+/.hermes/
+/.claude/
