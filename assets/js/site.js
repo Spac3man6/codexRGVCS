@@ -100,6 +100,7 @@ const siteCopy = {
     fieldSize: "Project Size",
     fieldDetails: "Project Details",
     selectCity: "Select a city",
+    otherCity: "Another Valley city",
     selectService: "Choose a finish",
     selectSize: "Select project size",
     sizeSmall: "Under 500 sq. ft.",
@@ -158,6 +159,7 @@ const siteCopy = {
     fieldSize: "Tamaño del Proyecto",
     fieldDetails: "Detalles del Proyecto",
     selectCity: "Selecciona una ciudad",
+    otherCity: "Otra ciudad del Valle",
     selectService: "Elige un servicio",
     selectSize: "Selecciona el tamaño",
     sizeSmall: "Menos de 500 pies cuadrados",
@@ -409,6 +411,7 @@ function renderEstimateModal() {
                 <select id="estimate-city" name="city" required>
                   <option value="">${copy.selectCity}</option>
                   ${siteConfig.serviceArea.map((city) => `<option value="${city}">${city}</option>`).join("")}
+                  <option value="Other">${copy.otherCity}</option>
                 </select>
               </div>
               <div class="lead-form__field">

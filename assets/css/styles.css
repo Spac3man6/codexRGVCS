@@ -2142,3 +2142,100 @@ ol {
 .page-hero:not(.page-hero--about) .page-hero__aside .bullet-list li {
   color: rgba(255, 255, 255, 0.86);
 }
+
+/* Section headings (2027-01-01): the heading sits above its text at full width, so long words
+   no longer split across lines, and there is space before the cards below. */
+main h1,
+main h2,
+main h3,
+main h4 {
+  hyphens: manual;
+}
+
+.split-heading,
+.split-heading--stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.split-heading__lead {
+  max-width: none;
+}
+
+.split-heading--center-copy .section-copy {
+  margin-inline: 0;
+  text-align: left;
+}
+
+/* Contact cards: small enough for the email address to fit on one line. */
+.contact-card h2 {
+  font-size: 1.7rem;
+  letter-spacing: 0.01em;
+}
+
+/* Home header: a shade over the photo so the white text stays readable, most of all on phones. */
+.hero--home .hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.42) 50%, rgba(0, 0, 0, 0.12) 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .hero--home .hero__media::after {
+    background: rgba(0, 0, 0, 0.56);
+  }
+}
+
+/* A hidden form field stays hidden. */
+.lead-form__field[hidden] {
+  display: none;
+}
+
+/* Jump-to buttons in the dark page header. */
+.page-hero__aside .chip-link {
+  background: #fffdf8;
+  color: var(--ink);
+}
+
+.page-hero__aside .chip-link:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Gallery rows hold four photos, so they share one size and leave no empty blocks. */
+.gallery-grid--masonry {
+  grid-auto-rows: auto;
+}
+
+.gallery-grid--masonry .gallery-item,
+.gallery-grid--masonry .gallery-item:nth-child(3n + 1) {
+  grid-row: auto;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+}
+
+/* About header: a stronger paper wash behind the text so it stays readable on the photo. */
+.page-hero--about .page-hero__media {
+  opacity: 1;
+}
+
+.page-hero--about .page-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 253, 248, 0.95) 0%, rgba(255, 253, 248, 0.9) 50%, rgba(255, 253, 248, 0.5) 100%);
+  pointer-events: none;
+}
+
+.page-hero--about .lede {
+  color: var(--ink);
+}
+
+@media (max-width: 767px) {
+  .page-hero--about .page-hero__media::after {
+    background: rgba(255, 253, 248, 0.9);
+  }
+}
