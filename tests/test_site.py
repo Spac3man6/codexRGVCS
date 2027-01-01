@@ -73,8 +73,15 @@ def resolve_local_reference(page_path: Path, ref: str) -> Path | None:
   if ref_file.startswith("/_vercel/"):
     return None
   if ref_file.startswith("/"):
-    return ROOT / ref_file.removeprefix("/")
-  return page_path.parent / ref_file
+    target = ROOT / ref_file.removeprefix("/")
+  else:
+    target = page_path.parent / ref_file
+  # Vercel cleanUrls: "/" is index.html and "/about" is about.html.
+  if ref_file == "/":
+    return ROOT / "index.html"
+  if not target.suffix and target.with_suffix(".html").exists():
+    return target.with_suffix(".html")
+  return target
 
 
 def srcset_candidates(srcset: str) -> list[str]:
@@ -346,7 +353,7 @@ class SiteBuildTests(unittest.TestCase):
       self.assertEqual((spec["opens"], spec["closes"]), ("00:00", "00:00"), msg=f"Closure must be 00:00-00:00: {spec}")
       self.assertEqual(spec["validFrom"], spec["validThrough"], msg=f"Closure must be a single day: {spec}")
     closed_dates = {spec["validFrom"] for spec in closures}
-    for required in ("2026-11-26", "2026-12-24", "2026-12-25", "2026-12-31"):
+    for required in ("2027-11-25", "2027-12-24", "2027-12-25", "2027-12-31"):
       self.assertIn(required, closed_dates, msg=f"Missing holiday closure {required}")
 
     site_js = read_text(ROOT / "assets/js/site.js")

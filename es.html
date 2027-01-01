@@ -70,10 +70,6 @@
         ],
         "openingHoursSpecification": [
           { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:00" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-11-26", "validThrough": "2026-11-26" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-24", "validThrough": "2026-12-24" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-25", "validThrough": "2026-12-25" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-31", "validThrough": "2026-12-31" },
           { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2027-11-25", "validThrough": "2027-11-25" },
           { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2027-12-24", "validThrough": "2027-12-24" },
           { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2027-12-25", "validThrough": "2027-12-25" },
@@ -138,7 +134,46 @@
   </head>
   <body data-page="home-es">
     <div class="site-shell">
-      <div data-site-header></div>
+      <div data-site-header><a class="skip-link" href="#main-content">Ir al contenido</a>
+    <header class="site-header" data-header="">
+      <div class="container-wide site-header__inner">
+        <a class="site-brand" href="/es" aria-label="Inicio de RGV Concrete Stain">
+          <span class="site-brand__mark">RGV Concrete Stain</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle="">
+          <span class="sr-only">Abrir menú</span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+        </button>
+        <nav class="site-nav" id="site-navigation" aria-label="Principal" data-site-nav="">
+          <ul class="site-nav__menu">
+            <li class="site-nav__item nav-dropdown" data-nav-dropdown="">
+              <a class="nav-link" href="/servicios">
+                Servicios
+                <span class="nav-link__caret" aria-hidden="true"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-link" href="/concrete-staining">Tinción de Concreto</a></li><li><a class="dropdown-link" href="/concrete-polishing">Pulido de Concreto</a></li><li><a class="dropdown-link" href="/epoxy-flooring">Pisos de Epóxico</a></li><li><a class="dropdown-link" href="/industrial-flooring">Pisos Industriales</a></li><li><a class="dropdown-link" href="/decorative-coatings">Recubrimientos Decorativos</a></li><li><a class="dropdown-link" href="/garage-floor-coatings">Recubrimientos para Piso de Garaje</a></li>
+              </ul>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/gallery">Galería</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/case-studies">Casos de Estudio</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/about">Nosotros</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/" lang="en" hreflang="en" aria-label="EN, view this page in English">EN</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-contact" href="tel:+19565029365">Llámanos</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header></div><!-- /data-site-header -->
 
       <main id="main-content">
         <section class="hero hero--home">
@@ -158,7 +193,7 @@
                   Sistemas de alto rendimiento para tinción, pulido y epóxico que reducen el mantenimiento y elevan tu espacio.
                 </p>
                 <div class="hero__actions">
-                  <a class="btn btn--primary" href="contacto.html#request-estimate">Solicitar Precio</a>
+                  <a class="btn btn--primary" href="/contacto#request-estimate">Solicitar Precio</a>
                   <a class="btn btn--secondary" href="tel:+19565029365">Hablemos - (956) 502-9365</a>
                 </div>
                 <p class="hero__meta">
@@ -219,6 +254,7 @@
             </div>
             <div class="city-wall__grid" aria-label="Ciudades del área de servicio">
               <article class="city-card">
+                <a class="city-card__cover" href="/mcallen" aria-label="Área de servicio de McAllen"></a>
                 <picture>
                   <source type="image/webp" srcset="/assets/img/site/projects/laplaza-metallic-after-480.webp 480w, /assets/img/site/projects/laplaza-metallic-after-800.webp 800w, /assets/img/site/projects/laplaza-metallic-after-1200.webp 1200w, /assets/img/site/projects/laplaza-metallic-after.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
                   <source type="image/jpeg" srcset="/assets/img/site/projects/laplaza-metallic-after-480.jpg 480w, /assets/img/site/projects/laplaza-metallic-after-800.jpg 800w, /assets/img/site/projects/laplaza-metallic-after-1200.jpg 1200w, /assets/img/site/projects/laplaza-metallic-after.jpg 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
@@ -230,6 +266,7 @@
                 </span>
               </article>
               <article class="city-card">
+                <a class="city-card__cover" href="/edinburg" aria-label="Área de servicio de Edinburg"></a>
                 <picture>
                   <source type="image/webp" srcset="/assets/img/site/projects/region-one-edinburg-stained-lobby-480.webp 480w, /assets/img/site/projects/region-one-edinburg-stained-lobby-800.webp 800w, /assets/img/site/projects/region-one-edinburg-stained-lobby-1200.webp 1200w, /assets/img/site/projects/region-one-edinburg-stained-lobby.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
                   <source type="image/jpeg" srcset="/assets/img/site/projects/region-one-edinburg-stained-lobby-480.jpg 480w, /assets/img/site/projects/region-one-edinburg-stained-lobby-800.jpg 800w, /assets/img/site/projects/region-one-edinburg-stained-lobby-1200.jpg 1200w, /assets/img/site/projects/region-one-edinburg-stained-lobby.jpg 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
@@ -241,6 +278,7 @@
                 </span>
               </article>
               <article class="city-card">
+                <a class="city-card__cover" href="/mission" aria-label="Área de servicio de Mission"></a>
                 <picture>
                   <source type="image/webp" srcset="/assets/img/site/garage/garage-flake-exterior-480.webp 480w, /assets/img/site/garage/garage-flake-exterior-800.webp 800w, /assets/img/site/garage/garage-flake-exterior-1200.webp 1200w, /assets/img/site/garage/garage-flake-exterior.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
                   <source type="image/jpeg" srcset="/assets/img/site/garage/garage-flake-exterior-480.jpg 480w, /assets/img/site/garage/garage-flake-exterior-800.jpg 800w, /assets/img/site/garage/garage-flake-exterior-1200.jpg 1200w, /assets/img/site/garage/garage-flake-exterior.jpg 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
@@ -252,6 +290,7 @@
                 </span>
               </article>
               <article class="city-card">
+                <a class="city-card__cover" href="/pharr" aria-label="Área de servicio de Pharr"></a>
                 <picture>
                   <source type="image/webp" srcset="/assets/img/site/projects/pharr-parks-polished-lobby-480.webp 480w, /assets/img/site/projects/pharr-parks-polished-lobby-800.webp 800w, /assets/img/site/projects/pharr-parks-polished-lobby-1200.webp 1200w, /assets/img/site/projects/pharr-parks-polished-lobby.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
                   <source type="image/jpeg" srcset="/assets/img/site/projects/pharr-parks-polished-lobby-480.jpg 480w, /assets/img/site/projects/pharr-parks-polished-lobby-800.jpg 800w, /assets/img/site/projects/pharr-parks-polished-lobby-1200.jpg 1200w, /assets/img/site/projects/pharr-parks-polished-lobby.jpg 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
@@ -263,6 +302,7 @@
                 </span>
               </article>
               <article class="city-card">
+                <a class="city-card__cover" href="/harlingen" aria-label="Área de servicio de Harlingen"></a>
                 <picture>
                   <source type="image/webp" srcset="/assets/img/site/projects/harlingen-fire-department-emblem-wide-480.webp 480w, /assets/img/site/projects/harlingen-fire-department-emblem-wide-800.webp 800w, /assets/img/site/projects/harlingen-fire-department-emblem-wide-1200.webp 1200w, /assets/img/site/projects/harlingen-fire-department-emblem-wide.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
                   <source type="image/jpeg" srcset="/assets/img/site/projects/harlingen-fire-department-emblem-wide-480.jpg 480w, /assets/img/site/projects/harlingen-fire-department-emblem-wide-800.jpg 800w, /assets/img/site/projects/harlingen-fire-department-emblem-wide-1200.jpg 1200w, /assets/img/site/projects/harlingen-fire-department-emblem-wide.jpg 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
@@ -274,6 +314,7 @@
                 </span>
               </article>
               <article class="city-card">
+                <a class="city-card__cover" href="/brownsville" aria-label="Área de servicio de Brownsville"></a>
                 <picture>
                   <source type="image/webp" srcset="/assets/img/site/decorative/metallic-wide-480.webp 480w, /assets/img/site/decorative/metallic-wide-800.webp 800w, /assets/img/site/decorative/metallic-wide-1200.webp 1200w, /assets/img/site/decorative/metallic-wide.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
                   <source type="image/jpeg" srcset="/assets/img/site/decorative/metallic-wide-480.jpg 480w, /assets/img/site/decorative/metallic-wide-800.jpg 800w, /assets/img/site/decorative/metallic-wide-1200.jpg 1200w, /assets/img/site/decorative/metallic-wide.jpg 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
@@ -285,6 +326,7 @@
                 </span>
               </article>
               <article class="city-card">
+                <a class="city-card__cover" href="/weslaco" aria-label="Área de servicio de Weslaco"></a>
                 <picture>
                   <source type="image/webp" srcset="/assets/img/site/garage/garage-flake-closeup-480.webp 480w, /assets/img/site/garage/garage-flake-closeup-800.webp 800w, /assets/img/site/garage/garage-flake-closeup-1200.webp 1200w, /assets/img/site/garage/garage-flake-closeup.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
                   <source type="image/jpeg" srcset="/assets/img/site/garage/garage-flake-closeup-480.jpg 480w, /assets/img/site/garage/garage-flake-closeup-800.jpg 800w, /assets/img/site/garage/garage-flake-closeup-1200.jpg 1200w, /assets/img/site/garage/garage-flake-closeup.jpg 1600w" sizes="(max-width: 767px) 100vw, (max-width: 980px) 48vw, 360px" />
@@ -612,7 +654,8 @@
               </p>
             </div>
 
-            <form class="lead-form" data-lead-form="home-estimate-es">
+            <form class="lead-form" data-lead-form="home-estimate-es" action="https://formspree.io/f/xkoanrop" method="POST">
+            <div class="lead-form__hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
               <div class="lead-form__grid">
                 <div class="lead-form__field">
                   <label for="home-es-name">Nombre</label>
@@ -692,12 +735,12 @@
               <div class="flow">
                 <h3>Servicios Principales</h3>
                 <ul class="service-link-list">
-                  <li><a href="concrete-staining.html">Tinción de Concreto</a></li>
-                  <li><a href="concrete-polishing.html">Pulido de Concreto</a></li>
-                  <li><a href="epoxy-flooring.html">Piso de Epóxico</a></li>
-                  <li><a href="industrial-flooring.html">Pisos Industriales</a></li>
-                  <li><a href="decorative-coatings.html">Recubrimientos Decorativos</a></li>
-                  <li><a href="garage-floor-coatings.html">Recubrimientos para Piso de Garaje</a></li>
+                  <li><a href="/concrete-staining">Tinción de Concreto</a></li>
+                  <li><a href="/concrete-polishing">Pulido de Concreto</a></li>
+                  <li><a href="/epoxy-flooring">Piso de Epóxico</a></li>
+                  <li><a href="/industrial-flooring">Pisos Industriales</a></li>
+                  <li><a href="/decorative-coatings">Recubrimientos Decorativos</a></li>
+                  <li><a href="/garage-floor-coatings">Recubrimientos para Piso de Garaje</a></li>
                 </ul>
               </div>
               <div class="flow">
@@ -817,7 +860,7 @@
                     <li>Sistema: epóxico metálico</li>
                     <li>En la foto: piso blanco de alto brillo con vetas grises tipo mármol</li>
                   </ul>
-                  <a class="project-card__link" href="case-studies.html">Ver Todos Los Perfiles</a>
+                  <a class="project-card__link" href="/case-studies">Ver Todos Los Perfiles</a>
                 </div>
               </article>
 
@@ -838,7 +881,7 @@
                     <li>Sistema: epóxico con escamas y emblema</li>
                     <li>En la foto: emblema rojo, negro y blanco en un piso moteado oscuro</li>
                   </ul>
-                  <a class="project-card__link" href="case-studies.html">Ver Todos Los Perfiles</a>
+                  <a class="project-card__link" href="/case-studies">Ver Todos Los Perfiles</a>
                 </div>
               </article>
 
@@ -859,7 +902,7 @@
                     <li>Sistema: concreto teñido con acabado brillante</li>
                     <li>En la foto: bandas curvas doradas, negras y naranjas con líneas divisorias</li>
                   </ul>
-                  <a class="project-card__link" href="case-studies.html">Ver Todos Los Perfiles</a>
+                  <a class="project-card__link" href="/case-studies">Ver Todos Los Perfiles</a>
                 </div>
               </article>
             </div>
@@ -867,7 +910,57 @@
         </section>
       </main>
 
-      <div data-site-footer></div>
+      <div data-site-footer><footer class="site-footer">
+      <div class="container-wide site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="site-footer__brand-mark">RGV Concrete Stain</span>
+          <span class="site-footer__brand-sub">Tinción, Pulido, Epóxico y Recubrimientos de Concreto</span>
+        </div>
+        <div class="site-footer__grid">
+          <section>
+            <h2 class="site-footer__title">Acabados Principales</h2>
+            <ul class="site-footer__list">
+              <li><a class="footer-link" href="/concrete-staining">Tinción de Concreto</a></li><li><a class="footer-link" href="/concrete-polishing">Pulido de Concreto</a></li><li><a class="footer-link" href="/epoxy-flooring">Pisos de Epóxico</a></li><li><a class="footer-link" href="/industrial-flooring">Pisos Industriales</a></li><li><a class="footer-link" href="/decorative-coatings">Recubrimientos Decorativos</a></li><li><a class="footer-link" href="/garage-floor-coatings">Recubrimientos para Piso de Garaje</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="site-footer__title">Área de Servicio</h2>
+            <ul class="site-footer__list">
+              <li><a class="footer-link" href="/mcallen">McAllen, Texas</a></li><li><a class="footer-link" href="/edinburg">Edinburg, Texas</a></li><li><a class="footer-link" href="/mission">Mission, Texas</a></li><li><a class="footer-link" href="/pharr">Pharr, Texas</a></li><li><a class="footer-link" href="/harlingen">Harlingen, Texas</a></li><li><a class="footer-link" href="/brownsville">Brownsville, Texas</a></li><li><a class="footer-link" href="/weslaco">Weslaco, Texas</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="site-footer__title">Tipos de Proyecto</h2>
+            <ul class="site-footer__list">
+              <li>Casas, garajes, patios y áreas de alberca</li>
+              <li>Interiores comerciales, oficinas, restaurantes y pisos de hospitalidad</li>
+              <li>Entregas para constructores y contratistas generales</li>
+              <li>Resellados, restauración, mantenimiento de pisos pulidos y renovación de recubrimientos</li>
+              <li><a class="footer-link" href="/case-studies">Ver casos de estudio</a></li>
+              <li><a class="footer-link" href="/faq">Preguntas frecuentes</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="site-footer__title">Contacto</h2>
+            <p><a class="footer-contact" href="tel:+19565029365">(956) 502-9365</a></p>
+            <p><a class="footer-contact" href="mailto:rgvconcretestain@gmail.com">rgvconcretestain@gmail.com</a></p>
+            <p><a class="footer-contact footer-link--estimate" href="/contacto#request-estimate">Agendar una llamada</a></p>
+            <p class="site-footer__hours">Lun a Sáb, 8:00 AM a 6:00 PM · Cerrado en días festivos importantes</p>
+          </section>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <div class="container-wide">
+          <p class="site-footer__legal">
+            <a class="footer-link footer-link--estimate" href="/contacto#request-estimate">Solicitar una Cotización</a>
+            <span class="site-footer__legal-copy">
+              © <span data-current-year="">2027</span> RGV Concrete Stain. Todos los derechos reservados. |
+              <a class="footer-link" href="sitemap.xml">Mapa del sitio</a>
+            </span>
+          </p>
+        </div>
+      </div>
+    </footer></div><!-- /data-site-footer -->
       <div data-sticky-cta></div>
       <div data-estimate-modal></div>
     </div>

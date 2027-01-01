@@ -16,41 +16,43 @@ const siteConfig = {
     "Brownsville",
     "Weslaco"
   ],
-  // Cities that have a dedicated landing page. Pharr and Weslaco have none yet,
-  // so they render as plain text in the footer instead of links.
+  // Cities that have a dedicated landing page. A city missing from this map
+  // renders as plain text in the footer instead of a link.
   cityPages: {
-    McAllen: "mcallen.html",
-    Edinburg: "edinburg.html",
-    Mission: "mission.html",
-    Harlingen: "harlingen.html",
-    Brownsville: "brownsville.html"
+    McAllen: "/mcallen",
+    Edinburg: "/edinburg",
+    Mission: "/mission",
+    Pharr: "/pharr",
+    Harlingen: "/harlingen",
+    Brownsville: "/brownsville",
+    Weslaco: "/weslaco"
   },
   pages: {
-    home: "index.html",
-    services: "services.html",
-    gallery: "gallery.html",
-    about: "about.html",
-    contact: "contact.html",
-    caseStudies: "case-studies.html",
-    faq: "faq.html"
+    home: "/",
+    services: "/services",
+    gallery: "/gallery",
+    about: "/about",
+    contact: "/contact",
+    caseStudies: "/case-studies",
+    faq: "/faq"
   },
   // Spanish counterparts, used when document.documentElement.lang starts with "es".
   pagesEs: {
-    home: "es.html",
-    services: "servicios.html",
-    gallery: "gallery.html",
-    about: "about.html",
-    contact: "contacto.html",
-    caseStudies: "case-studies.html",
-    faq: "faq.html"
+    home: "/es",
+    services: "/servicios",
+    gallery: "/gallery",
+    about: "/about",
+    contact: "/contacto",
+    caseStudies: "/case-studies",
+    faq: "/faq"
   },
   services: [
-    { label: "Concrete Staining", labelEs: "Tinción de Concreto", href: "concrete-staining.html", key: "staining" },
-    { label: "Concrete Polishing", labelEs: "Pulido de Concreto", href: "concrete-polishing.html", key: "polishing" },
-    { label: "Epoxy Flooring", labelEs: "Pisos de Epóxico", href: "epoxy-flooring.html", key: "epoxy" },
-    { label: "Industrial Flooring", labelEs: "Pisos Industriales", href: "industrial-flooring.html", key: "industrial" },
-    { label: "Decorative Coatings", labelEs: "Recubrimientos Decorativos", href: "decorative-coatings.html", key: "decorative" },
-    { label: "Garage Floor Coatings", labelEs: "Recubrimientos para Piso de Garaje", href: "garage-floor-coatings.html", key: "garage" }
+    { label: "Concrete Staining", labelEs: "Tinción de Concreto", href: "/concrete-staining", key: "staining" },
+    { label: "Concrete Polishing", labelEs: "Pulido de Concreto", href: "/concrete-polishing", key: "polishing" },
+    { label: "Epoxy Flooring", labelEs: "Pisos de Epóxico", href: "/epoxy-flooring", key: "epoxy" },
+    { label: "Industrial Flooring", labelEs: "Pisos Industriales", href: "/industrial-flooring", key: "industrial" },
+    { label: "Decorative Coatings", labelEs: "Recubrimientos Decorativos", href: "/decorative-coatings", key: "decorative" },
+    { label: "Garage Floor Coatings", labelEs: "Recubrimientos para Piso de Garaje", href: "/garage-floor-coatings", key: "garage" }
   ]
 };
 
@@ -194,12 +196,12 @@ const serviceLabel = (service) => (locale === "es" ? service.labelEs : service.l
 // Explicit counterpart map for the language toggle. Pages with no counterpart
 // fall back to the other language's homepage.
 const localeCounterparts = {
-  "index.html": "es.html",
-  "services.html": "servicios.html",
-  "contact.html": "contacto.html",
-  "es.html": "index.html",
-  "servicios.html": "services.html",
-  "contacto.html": "contact.html"
+  "index.html": "/es",
+  "services.html": "/servicios",
+  "contact.html": "/contacto",
+  "es.html": "/",
+  "servicios.html": "/services",
+  "contacto.html": "/contact"
 };
 
 function currentFileName() {
@@ -220,7 +222,7 @@ function languageToggleLabel() {
 function languageToggleHref() {
   const counterpart = localeCounterparts[currentFileName()];
   if (counterpart) return counterpart;
-  return locale === "es" ? "index.html" : "es.html";
+  return locale === "es" ? "/" : "/es";
 }
 
 function renderSiteHeader() {
@@ -295,7 +297,7 @@ function renderSiteFooter() {
     .map((service) => `<li><a class="footer-link" href="${service.href}">${serviceLabel(service)}</a></li>`)
     .join("");
 
-  // Cities with a landing page become links. Pharr and Weslaco stay plain text.
+  // Cities with a landing page become links; any city without one stays plain text.
   const footerCityItems = siteConfig.serviceArea
     .map((city) => {
       const href = siteConfig.cityPages[city];
@@ -392,7 +394,8 @@ function renderEstimateModal() {
               ${copy.modalIntro}
             </p>
           </div>
-          <form class="lead-form" data-lead-form="modal-estimate">
+          <form class="lead-form" data-lead-form="modal-estimate" action="${siteConfig.formEndpoint}" method="POST">
+            <div class="lead-form__hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
             <div class="lead-form__grid">
               <div class="lead-form__field">
                 <label for="estimate-name">${copy.fieldName}</label>

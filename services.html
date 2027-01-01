@@ -67,10 +67,6 @@
         ],
         "openingHoursSpecification": [
           { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:00" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-11-26", "validThrough": "2026-11-26" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-24", "validThrough": "2026-12-24" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-25", "validThrough": "2026-12-25" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-31", "validThrough": "2026-12-31" },
           { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2027-11-25", "validThrough": "2027-11-25" },
           { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2027-12-24", "validThrough": "2027-12-24" },
           { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2027-12-25", "validThrough": "2027-12-25" },
@@ -155,7 +151,46 @@
   </head>
   <body data-page="services">
     <div class="site-shell">
-      <div data-site-header></div>
+      <div data-site-header><a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" data-header="">
+      <div class="container-wide site-header__inner">
+        <a class="site-brand" href="/" aria-label="RGV Concrete Stain home">
+          <span class="site-brand__mark">RGV Concrete Stain</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle="">
+          <span class="sr-only">Open menu</span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+        </button>
+        <nav class="site-nav" id="site-navigation" aria-label="Primary" data-site-nav="">
+          <ul class="site-nav__menu">
+            <li class="site-nav__item nav-dropdown" data-nav-dropdown="">
+              <a class="nav-link" href="/services" aria-current="page">
+                Services
+                <span class="nav-link__caret" aria-hidden="true"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-link" href="/concrete-staining">Concrete Staining</a></li><li><a class="dropdown-link" href="/concrete-polishing">Concrete Polishing</a></li><li><a class="dropdown-link" href="/epoxy-flooring">Epoxy Flooring</a></li><li><a class="dropdown-link" href="/industrial-flooring">Industrial Flooring</a></li><li><a class="dropdown-link" href="/decorative-coatings">Decorative Coatings</a></li><li><a class="dropdown-link" href="/garage-floor-coatings">Garage Floor Coatings</a></li>
+              </ul>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/gallery">Gallery</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/case-studies">Case Studies</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/servicios" lang="es" hreflang="es" aria-label="ES, ver esta página en español">ES</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-contact" href="tel:+19565029365">Call Us</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header></div><!-- /data-site-header -->
 
       <main id="main-content">
         <section class="page-hero">
@@ -176,8 +211,8 @@
                   what looks good in a sample board.
                 </p>
                 <div class="hero__actions">
-                  <a class="btn btn--primary" href="contact.html#request-estimate">Get Project Pricing</a>
-                  <a class="btn btn--ghost" href="gallery.html">See Finish Examples</a>
+                  <a class="btn btn--primary" href="/contact#request-estimate">Get Project Pricing</a>
+                  <a class="btn btn--ghost" href="/gallery">See Finish Examples</a>
                 </div>
               </div>
               <aside class="page-hero__aside">
@@ -260,7 +295,7 @@
                   <span class="card-kicker">Color And Character</span>
                   <h3>Concrete Staining</h3>
                   <p>For patios, entries, interiors, and feature areas that benefit from layered tone rather than a painted look.</p>
-                  <a class="btn btn--secondary" href="concrete-staining.html">Explore Staining</a>
+                  <a class="btn btn--secondary" href="/concrete-staining">Explore Staining</a>
                 </div>
               </article>
 
@@ -276,7 +311,7 @@
                   <span class="card-kicker">Clean And Exposed</span>
                   <h3>Concrete Polishing</h3>
                   <p>For interior concrete surfaces that need reflectivity, easier maintenance, and an intentionally exposed concrete finish.</p>
-                  <a class="btn btn--secondary" href="concrete-polishing.html">Explore Polishing</a>
+                  <a class="btn btn--secondary" href="/concrete-polishing">Explore Polishing</a>
                 </div>
               </article>
 
@@ -292,7 +327,7 @@
                   <span class="card-kicker">Protection And Film Build</span>
                   <h3>Epoxy Flooring</h3>
                   <p>For spaces that need stronger resistance, more uniformity, and a controlled coating build over concrete.</p>
-                  <a class="btn btn--secondary" href="epoxy-flooring.html">Explore Epoxy</a>
+                  <a class="btn btn--secondary" href="/epoxy-flooring">Explore Epoxy</a>
                 </div>
               </article>
 
@@ -308,7 +343,7 @@
                   <span class="card-kicker">Surface Reset</span>
                   <h3>Decorative Coatings</h3>
                   <p>For concrete surfaces that need texture, surface correction, or a new finish language through overlays and coating systems.</p>
-                  <a class="btn btn--secondary" href="decorative-coatings.html">Explore Decorative Coatings</a>
+                  <a class="btn btn--secondary" href="/decorative-coatings">Explore Decorative Coatings</a>
                 </div>
               </article>
 
@@ -324,7 +359,7 @@
                   <span class="card-kicker">Home Utility Upgrade</span>
                   <h3>Garage Floor Coatings</h3>
                   <p>For residential garages that need real prep, better cleanability, and a finish built for heat and tire load.</p>
-                  <a class="btn btn--secondary" href="garage-floor-coatings.html">Explore Garage Systems</a>
+                  <a class="btn btn--secondary" href="/garage-floor-coatings">Explore Garage Systems</a>
                 </div>
               </article>
 
@@ -339,7 +374,7 @@
                   <span class="card-kicker">Shops And Warehouses</span>
                   <h3>Industrial Flooring</h3>
                   <p>For warehouses, shops, and back-of-house floors with forklifts, heavy traffic, and spills.</p>
-                  <a class="btn btn--secondary" href="industrial-flooring.html">Explore Industrial Floors</a>
+                  <a class="btn btn--secondary" href="/industrial-flooring">Explore Industrial Floors</a>
                 </div>
               </article>
             </div>
@@ -364,7 +399,7 @@
               <ul>
                 <li>Retail and office turnover schedules where finish selection affects downtime</li>
                 <li>Showrooms and lobbies that need a cleaner, brighter concrete presentation</li>
-                <li><a href="industrial-flooring.html">Shop, warehouse, and back-of-house floors</a> needing stronger chemical or abrasion resistance</li>
+                <li><a href="/industrial-flooring">Shop, warehouse, and back-of-house floors</a> needing stronger chemical or abrasion resistance</li>
                 <li>Tenant improvements where prep condition drives the final recommendation</li>
               </ul>
             </article>
@@ -431,7 +466,8 @@
               </p>
               <div class="proposal__note">If the substrate is unknown, say that directly. It is still better than guessing.</div>
             </div>
-            <form class="lead-form" data-lead-form="services-page">
+            <form class="lead-form" data-lead-form="services-page" action="https://formspree.io/f/xkoanrop" method="POST">
+            <div class="lead-form__hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
               <div class="lead-form__grid">
                 <div class="lead-form__field">
                   <label for="services-name">Name</label>
@@ -571,18 +607,68 @@
               Real finish photos, project profiles, and the cities we serve are one click away.
             </p>
             <ul class="bullet-list">
-              <li><a href="gallery.html">Finish Gallery</a></li>
-              <li><a href="case-studies.html">Case Studies</a></li>
-              <li><a href="faq.html">Frequently Asked Questions</a></li>
-              <li><a href="contact.html#request-estimate">Request An Estimate</a></li>
-              <li><a href="servicios.html">Servicios En Español</a></li>
-              <li><a href="mcallen.html">McAllen</a>, <a href="edinburg.html">Edinburg</a>, <a href="mission.html">Mission</a>, <a href="harlingen.html">Harlingen</a>, <a href="brownsville.html">Brownsville</a></li>
+              <li><a href="/gallery">Finish Gallery</a></li>
+              <li><a href="/case-studies">Case Studies</a></li>
+              <li><a href="/faq">Frequently Asked Questions</a></li>
+              <li><a href="/contact#request-estimate">Request An Estimate</a></li>
+              <li><a href="/servicios">Servicios En Español</a></li>
+              <li><a href="/mcallen">McAllen</a>, <a href="/edinburg">Edinburg</a>, <a href="/mission">Mission</a>, <a href="/pharr">Pharr</a>, <a href="/harlingen">Harlingen</a>, <a href="/brownsville">Brownsville</a>, <a href="/weslaco">Weslaco</a></li>
             </ul>
           </div>
         </section>
       </main>
 
-      <div data-site-footer></div>
+      <div data-site-footer><footer class="site-footer">
+      <div class="container-wide site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="site-footer__brand-mark">RGV Concrete Stain</span>
+          <span class="site-footer__brand-sub">Premium Staining, Polishing, Epoxy, and Concrete Coatings</span>
+        </div>
+        <div class="site-footer__grid">
+          <section>
+            <h2 class="site-footer__title">Signature Finishes</h2>
+            <ul class="site-footer__list">
+              <li><a class="footer-link" href="/concrete-staining">Concrete Staining</a></li><li><a class="footer-link" href="/concrete-polishing">Concrete Polishing</a></li><li><a class="footer-link" href="/epoxy-flooring">Epoxy Flooring</a></li><li><a class="footer-link" href="/industrial-flooring">Industrial Flooring</a></li><li><a class="footer-link" href="/decorative-coatings">Decorative Coatings</a></li><li><a class="footer-link" href="/garage-floor-coatings">Garage Floor Coatings</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="site-footer__title">Service Area</h2>
+            <ul class="site-footer__list">
+              <li><a class="footer-link" href="/mcallen">McAllen, Texas</a></li><li><a class="footer-link" href="/edinburg">Edinburg, Texas</a></li><li><a class="footer-link" href="/mission">Mission, Texas</a></li><li><a class="footer-link" href="/pharr">Pharr, Texas</a></li><li><a class="footer-link" href="/harlingen">Harlingen, Texas</a></li><li><a class="footer-link" href="/brownsville">Brownsville, Texas</a></li><li><a class="footer-link" href="/weslaco">Weslaco, Texas</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="site-footer__title">Project Fit</h2>
+            <ul class="site-footer__list">
+              <li>Homes, garages, patios, and poolside concrete</li>
+              <li>Retail interiors, offices, restaurants, and hospitality floors</li>
+              <li>Builder and GC turnover packages</li>
+              <li>Reseals, refinishing, polish maintenance, and coating refreshes</li>
+              <li><a class="footer-link" href="/case-studies">View case studies</a></li>
+              <li><a class="footer-link" href="/faq">Common questions</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="site-footer__title">Contact</h2>
+            <p><a class="footer-contact" href="tel:+19565029365">(956) 502-9365</a></p>
+            <p><a class="footer-contact" href="mailto:rgvconcretestain@gmail.com">rgvconcretestain@gmail.com</a></p>
+            <p><a class="footer-contact footer-link--estimate" href="/contact#request-estimate">Schedule a call</a></p>
+            <p class="site-footer__hours">Mon-Sat, 8:00 AM to 6:00 PM · Closed major holidays</p>
+          </section>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <div class="container-wide">
+          <p class="site-footer__legal">
+            <a class="footer-link footer-link--estimate" href="/contact#request-estimate">Request an Estimate</a>
+            <span class="site-footer__legal-copy">
+              All Rights Reserved © <span data-current-year="">2027</span> RGV Concrete Stain |
+              <a class="footer-link" href="sitemap.xml">Sitemap</a>
+            </span>
+          </p>
+        </div>
+      </div>
+    </footer></div><!-- /data-site-footer -->
       <div data-sticky-cta></div>
       <div data-estimate-modal></div>
     </div>
