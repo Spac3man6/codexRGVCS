@@ -64,10 +64,6 @@
         ],
         "openingHoursSpecification": [
           { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:00" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-11-26", "validThrough": "2026-11-26" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-24", "validThrough": "2026-12-24" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-25", "validThrough": "2026-12-25" },
-          { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-31", "validThrough": "2026-12-31" },
           { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2027-11-25", "validThrough": "2027-11-25" },
           { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2027-12-24", "validThrough": "2027-12-24" },
           { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2027-12-25", "validThrough": "2027-12-25" },
@@ -112,7 +108,46 @@
   </head>
   <body data-page="caseStudies">
     <div class="site-shell">
-      <div data-site-header></div>
+      <div data-site-header><a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" data-header="">
+      <div class="container-wide site-header__inner">
+        <a class="site-brand" href="/" aria-label="RGV Concrete Stain home">
+          <span class="site-brand__mark">RGV Concrete Stain</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle="">
+          <span class="sr-only">Open menu</span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+        </button>
+        <nav class="site-nav" id="site-navigation" aria-label="Primary" data-site-nav="">
+          <ul class="site-nav__menu">
+            <li class="site-nav__item nav-dropdown" data-nav-dropdown="">
+              <a class="nav-link" href="/services">
+                Services
+                <span class="nav-link__caret" aria-hidden="true"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-link" href="/concrete-staining">Concrete Staining</a></li><li><a class="dropdown-link" href="/concrete-polishing">Concrete Polishing</a></li><li><a class="dropdown-link" href="/epoxy-flooring">Epoxy Flooring</a></li><li><a class="dropdown-link" href="/industrial-flooring">Industrial Flooring</a></li><li><a class="dropdown-link" href="/decorative-coatings">Decorative Coatings</a></li><li><a class="dropdown-link" href="/garage-floor-coatings">Garage Floor Coatings</a></li>
+              </ul>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/gallery">Gallery</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/case-studies" aria-current="page">Case Studies</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-link" href="/es" lang="es" hreflang="es" aria-label="ES, ir a la versión en español del sitio">ES</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="nav-contact" href="tel:+19565029365">Call Us</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header></div><!-- /data-site-header -->
 
       <main id="main-content">
         <section class="page-hero">
@@ -417,7 +452,8 @@
               </p>
               
             </div>
-            <form class="lead-form" data-lead-form="case-studies-page">
+            <form class="lead-form" data-lead-form="case-studies-page" action="https://formspree.io/f/xkoanrop" method="POST">
+            <div class="lead-form__hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
               <div class="lead-form__grid">
                 <div class="lead-form__field">
                   <label for="case-name">Name</label>
@@ -484,7 +520,57 @@
         </section>
       </main>
 
-      <div data-site-footer></div>
+      <div data-site-footer><footer class="site-footer">
+      <div class="container-wide site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="site-footer__brand-mark">RGV Concrete Stain</span>
+          <span class="site-footer__brand-sub">Premium Staining, Polishing, Epoxy, and Concrete Coatings</span>
+        </div>
+        <div class="site-footer__grid">
+          <section>
+            <h2 class="site-footer__title">Signature Finishes</h2>
+            <ul class="site-footer__list">
+              <li><a class="footer-link" href="/concrete-staining">Concrete Staining</a></li><li><a class="footer-link" href="/concrete-polishing">Concrete Polishing</a></li><li><a class="footer-link" href="/epoxy-flooring">Epoxy Flooring</a></li><li><a class="footer-link" href="/industrial-flooring">Industrial Flooring</a></li><li><a class="footer-link" href="/decorative-coatings">Decorative Coatings</a></li><li><a class="footer-link" href="/garage-floor-coatings">Garage Floor Coatings</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="site-footer__title">Service Area</h2>
+            <ul class="site-footer__list">
+              <li><a class="footer-link" href="/mcallen">McAllen, Texas</a></li><li><a class="footer-link" href="/edinburg">Edinburg, Texas</a></li><li><a class="footer-link" href="/mission">Mission, Texas</a></li><li><a class="footer-link" href="/pharr">Pharr, Texas</a></li><li><a class="footer-link" href="/harlingen">Harlingen, Texas</a></li><li><a class="footer-link" href="/brownsville">Brownsville, Texas</a></li><li><a class="footer-link" href="/weslaco">Weslaco, Texas</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="site-footer__title">Project Fit</h2>
+            <ul class="site-footer__list">
+              <li>Homes, garages, patios, and poolside concrete</li>
+              <li>Retail interiors, offices, restaurants, and hospitality floors</li>
+              <li>Builder and GC turnover packages</li>
+              <li>Reseals, refinishing, polish maintenance, and coating refreshes</li>
+              <li><a class="footer-link" href="/case-studies">View case studies</a></li>
+              <li><a class="footer-link" href="/faq">Common questions</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="site-footer__title">Contact</h2>
+            <p><a class="footer-contact" href="tel:+19565029365">(956) 502-9365</a></p>
+            <p><a class="footer-contact" href="mailto:rgvconcretestain@gmail.com">rgvconcretestain@gmail.com</a></p>
+            <p><a class="footer-contact footer-link--estimate" href="/contact#request-estimate">Schedule a call</a></p>
+            <p class="site-footer__hours">Mon-Sat, 8:00 AM to 6:00 PM · Closed major holidays</p>
+          </section>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <div class="container-wide">
+          <p class="site-footer__legal">
+            <a class="footer-link footer-link--estimate" href="/contact#request-estimate">Request an Estimate</a>
+            <span class="site-footer__legal-copy">
+              All Rights Reserved © <span data-current-year="">2027</span> RGV Concrete Stain |
+              <a class="footer-link" href="sitemap.xml">Sitemap</a>
+            </span>
+          </p>
+        </div>
+      </div>
+    </footer></div><!-- /data-site-footer -->
       <div data-sticky-cta></div>
       <div data-estimate-modal></div>
     </div>
