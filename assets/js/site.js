@@ -48,6 +48,7 @@ const siteConfig = {
     { label: "Concrete Staining", labelEs: "Tinción de Concreto", href: "concrete-staining.html", key: "staining" },
     { label: "Concrete Polishing", labelEs: "Pulido de Concreto", href: "concrete-polishing.html", key: "polishing" },
     { label: "Epoxy Flooring", labelEs: "Pisos de Epóxico", href: "epoxy-flooring.html", key: "epoxy" },
+    { label: "Industrial Flooring", labelEs: "Pisos Industriales", href: "industrial-flooring.html", key: "industrial" },
     { label: "Decorative Coatings", labelEs: "Recubrimientos Decorativos", href: "decorative-coatings.html", key: "decorative" },
     { label: "Garage Floor Coatings", labelEs: "Recubrimientos para Piso de Garaje", href: "garage-floor-coatings.html", key: "garage" }
   ]
