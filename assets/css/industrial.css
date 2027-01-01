@@ -1,0 +1,521 @@
+/* Industrial flooring page only. Loads after styles.css and uses its tokens.
+   Everything is prefixed ind- so nothing here can touch another page. */
+
+.ind-hero {
+  position: relative;
+  padding-top: 5rem; /* fixed site header */
+  background: var(--ink);
+  color: #fff;
+}
+
+.ind-hero__photo img {
+  width: 100%;
+  height: clamp(34rem, calc(100svh - 5rem), 54rem);
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* The plate sits on the floor in the photo, so the building stays visible. */
+.ind-hero__plate {
+  position: absolute;
+  left: max(1rem, calc((100% - var(--container-wide)) / 2));
+  bottom: 0;
+  width: min(41rem, calc(100% - 2rem));
+  padding: 2.25rem 2.5rem 2.5rem;
+  background: var(--ink);
+}
+
+.ind-hero h1 {
+  font-size: clamp(3.4rem, 5.3vw, 5.4rem);
+  line-height: 0.94;
+  text-wrap: balance;
+  hyphens: manual;
+}
+
+.ind-hero__plate p {
+  max-width: 36rem;
+  margin-top: 1rem;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ind-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.ind-hero .btn--primary,
+.ind-hero .btn--primary:hover {
+  box-shadow: none;
+}
+
+.ind-hero__note {
+  position: absolute;
+  right: max(1rem, calc((100% - var(--container-wide)) / 2));
+  bottom: 1.25rem;
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Section headings on this page: wide, left aligned, readable intro under them. */
+.ind-head {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 54rem;
+}
+
+.ind-head h2 {
+  text-wrap: balance;
+  hyphens: manual;
+}
+
+.ind-head p {
+  max-width: 42rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* The slab: one real photo with four things marked on it. */
+.ind-slab {
+  padding-block: 5rem 5.5rem;
+  background: var(--sand);
+}
+
+.ind-slab__photo {
+  position: relative;
+  margin: 2.25rem 0 0;
+}
+
+.ind-slab__photo img {
+  width: 100%;
+}
+
+.ind-pin {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--accent-deep);
+  color: #fff;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding-top: 0.12em;
+}
+
+.ind-slab__photo .ind-pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  outline: 3px solid #fff;
+}
+
+.ind-key {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 1.75rem;
+  list-style: none;
+}
+
+.ind-key li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.25rem 0.9rem;
+  align-items: center;
+}
+
+.ind-key h3,
+.ind-build h3 {
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.ind-key p {
+  grid-column: 2;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.ind-build {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  margin-top: 4.5rem;
+}
+
+.ind-build figure,
+.ind-floor figure {
+  margin: 0;
+}
+
+.ind-build img {
+  width: 100%;
+}
+
+.ind-build__text {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.ind-build p {
+  margin-top: 0.5rem;
+  max-width: 32rem;
+}
+
+.ind-slab figcaption,
+.ind-floor figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: rgba(22, 22, 22, 0.76);
+}
+
+/* Three floors. Each row is a real job photo beside the decision it supports. */
+.ind-floors {
+  padding-block: 5rem;
+}
+
+.ind-floor {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: start;
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: var(--rule);
+}
+
+.ind-floor__photos {
+  display: grid;
+  gap: 1rem;
+}
+
+.ind-floor__photos--two {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
+}
+
+.ind-floor__photos--two img {
+  aspect-ratio: var(--r);
+}
+
+.ind-floor__photos a {
+  display: block;
+  overflow: hidden;
+}
+
+.ind-floor__photos a:focus-visible {
+  outline: 3px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+.ind-floor__photos img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.ind-floor h3 {
+  font-size: clamp(2.4rem, 3.4vw, 3.4rem);
+}
+
+.ind-floor__text > p {
+  margin-top: 0.75rem;
+}
+
+.ind-floor dl {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.5rem 0 0;
+}
+
+.ind-floor dt {
+  font-weight: 700;
+}
+
+.ind-floor dd {
+  margin: 0.15rem 0 0;
+}
+
+.ind-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.ind-link:hover {
+  color: var(--ink);
+}
+
+/* Scope limits */
+.ind-limits {
+  padding-block: 4.5rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.ind-limits__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 3.5rem;
+}
+
+.ind-limits h2 {
+  text-wrap: balance;
+  hyphens: manual;
+}
+
+.ind-limits__grid > div p {
+  margin-top: 1rem;
+  max-width: 28rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.ind-limits dl {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.ind-limits dt {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.85rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ind-limits dd {
+  max-width: 42rem;
+  margin: 0.4rem 0 0;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* Quote */
+.ind-quote {
+  padding-block: 5rem;
+  background: var(--sand);
+}
+
+.ind-quote__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.ind-quote ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0 1.5rem;
+  padding-left: 1.2rem;
+}
+
+.ind-quote li::marker {
+  color: var(--accent-deep);
+}
+
+.ind-quote__grid > div p {
+  margin-top: 1rem;
+  max-width: 30rem;
+}
+
+.ind-quote__grid > div a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+.ind-quote__grid > div a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.ind-page .faq.section,
+.ind-page .section {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.ind-page .section + .section {
+  border-top: var(--rule);
+}
+
+/* Questions: every answer is open, nothing to click. */
+.ind-faq > h2 {
+  margin-bottom: 1rem;
+}
+
+.ind-faq__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ind-faq__jump a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  color: var(--accent-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ind-faq__group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem 3.5rem;
+  margin-top: 3rem;
+  padding-top: 2.25rem;
+  border-top: 4px solid var(--ink);
+  scroll-margin-top: 6rem;
+}
+
+.ind-faq__group > h3 {
+  position: sticky;
+  top: 7rem;
+  align-self: start;
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.ind-faq__list > div {
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba(22, 22, 22, 0.22);
+}
+
+.ind-faq__list > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ind-faq h4 {
+  font-size: 1.7rem;
+  line-height: 1.08;
+}
+
+.ind-faq p {
+  max-width: 46rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1100px) {
+  .ind-key {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .ind-hero__photo img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-position: 50% 0;
+  }
+
+  .ind-hero__plate {
+    position: relative;
+    left: 0;
+    width: auto;
+    padding: 1rem 1rem 2.5rem;
+  }
+
+  .ind-hero__note {
+    position: static;
+    padding: 0.7rem 1rem 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.76);
+    font-weight: 500;
+  }
+
+  .ind-build,
+  .ind-floor,
+  .ind-limits__grid,
+  .ind-quote__grid,
+  .ind-faq__group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .ind-faq__group > h3 {
+    position: static;
+  }
+
+  .ind-build {
+    margin-top: 3rem;
+  }
+
+  .ind-slab,
+  .ind-floors,
+  .ind-limits,
+  .ind-quote {
+    padding-block: 3.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Phones use a 0.75rem page gutter, set in styles.css. */
+  .ind-hero__plate,
+  .ind-hero__note {
+    padding-inline: 0.75rem;
+  }
+
+  .ind-hero__photo img {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+@media (max-width: 600px) {
+  .ind-hero h1 {
+    font-size: clamp(2.9rem, 14vw, 3.6rem);
+  }
+
+  .ind-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  /* Let the annotated photo use the full width of the phone. */
+  .ind-slab__photo {
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .ind-slab__photo .ind-pin {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 1.15rem;
+    outline-width: 2px;
+  }
+
+  .ind-key {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .ind-floor__photos--two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ind-floor__photos--two img {
+    aspect-ratio: auto;
+  }
+
+  .ind-floor {
+    margin-top: 2.25rem;
+    padding-top: 2.25rem;
+  }
+}

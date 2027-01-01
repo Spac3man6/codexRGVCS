@@ -48,6 +48,7 @@ const siteConfig = {
     { label: "Concrete Staining", labelEs: "Tinción de Concreto", href: "concrete-staining.html", key: "staining" },
     { label: "Concrete Polishing", labelEs: "Pulido de Concreto", href: "concrete-polishing.html", key: "polishing" },
     { label: "Epoxy Flooring", labelEs: "Pisos de Epóxico", href: "epoxy-flooring.html", key: "epoxy" },
+    { label: "Industrial Flooring", labelEs: "Pisos Industriales", href: "industrial-flooring.html", key: "industrial" },
     { label: "Decorative Coatings", labelEs: "Recubrimientos Decorativos", href: "decorative-coatings.html", key: "decorative" },
     { label: "Garage Floor Coatings", labelEs: "Recubrimientos para Piso de Garaje", href: "garage-floor-coatings.html", key: "garage" }
   ]
@@ -99,6 +100,7 @@ const siteCopy = {
     fieldSize: "Project Size",
     fieldDetails: "Project Details",
     selectCity: "Select a city",
+    otherCity: "Another Valley city",
     selectService: "Choose a finish",
     selectSize: "Select project size",
     sizeSmall: "Under 500 sq. ft.",
@@ -157,6 +159,7 @@ const siteCopy = {
     fieldSize: "Tamaño del Proyecto",
     fieldDetails: "Detalles del Proyecto",
     selectCity: "Selecciona una ciudad",
+    otherCity: "Otra ciudad del Valle",
     selectService: "Elige un servicio",
     selectSize: "Selecciona el tamaño",
     sizeSmall: "Menos de 500 pies cuadrados",
@@ -408,6 +411,7 @@ function renderEstimateModal() {
                 <select id="estimate-city" name="city" required>
                   <option value="">${copy.selectCity}</option>
                   ${siteConfig.serviceArea.map((city) => `<option value="${city}">${city}</option>`).join("")}
+                  <option value="Other">${copy.otherCity}</option>
                 </select>
               </div>
               <div class="lead-form__field">
@@ -558,7 +562,9 @@ function initReveal() {
       });
     },
     {
-      threshold: 0.18,
+      // threshold 0: sections taller than about five screens (the case study grid on a phone)
+      // can never reach an 18 percent visible ratio, so they stayed hidden with the old value.
+      threshold: 0,
       rootMargin: "0px 0px -30px 0px"
     }
   );
@@ -822,6 +828,61 @@ function initAnalytics() {
   });
 }
 
+// Places and clients carousel (2026-12-17). The track is a native scroll-snap list, so it
+// works with touch and trackpads without this code; this adds the arrow buttons and keys.
+function initCarousels() {
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-carousel]").forEach((root) => {
+    const viewport = root.querySelector("[data-carousel-viewport]");
+    const prev = root.querySelector("[data-carousel-prev]");
+    const next = root.querySelector("[data-carousel-next]");
+    const controls = root.querySelector(".work-carousel__controls");
+    if (!viewport || !prev || !next) return;
+    const slides = viewport.querySelectorAll(".work-carousel__slide");
+    const step = () => {
+      if (slides.length > 1) return slides[1].offsetLeft - slides[0].offsetLeft;
+      return viewport.clientWidth;
+    };
+    const page = (direction) => {
+      const size = step();
+      const perView = Math.max(1, Math.floor(viewport.clientWidth / size));
+      viewport.scrollBy({ left: direction * perView * size, behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    const update = () => {
+      const max = viewport.scrollWidth - viewport.clientWidth - 2;
+      prev.disabled = viewport.scrollLeft <= 2;
+      next.disabled = viewport.scrollLeft >= max;
+    };
+    if (controls) controls.hidden = false;
+    prev.addEventListener("click", () => page(-1));
+    next.addEventListener("click", () => page(1));
+    viewport.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        page(1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        page(-1);
+      }
+    });
+    let ticking = false;
+    viewport.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          ticking = false;
+          update();
+        });
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  });
+}
+
 function init() {
   try {
     initAnalytics();
@@ -841,6 +902,7 @@ function init() {
   initEstimateModal();
   initGallery();
   initForms();
+  initCarousels();
 }
 
 if (document.readyState === "loading") {
