@@ -558,7 +558,9 @@ function initReveal() {
       });
     },
     {
-      threshold: 0.18,
+      // threshold 0: sections taller than about five screens (the case study grid on a phone)
+      // can never reach an 18 percent visible ratio, so they stayed hidden with the old value.
+      threshold: 0,
       rootMargin: "0px 0px -30px 0px"
     }
   );
@@ -822,6 +824,61 @@ function initAnalytics() {
   });
 }
 
+// Places and clients carousel (2026-12-17). The track is a native scroll-snap list, so it
+// works with touch and trackpads without this code; this adds the arrow buttons and keys.
+function initCarousels() {
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-carousel]").forEach((root) => {
+    const viewport = root.querySelector("[data-carousel-viewport]");
+    const prev = root.querySelector("[data-carousel-prev]");
+    const next = root.querySelector("[data-carousel-next]");
+    const controls = root.querySelector(".work-carousel__controls");
+    if (!viewport || !prev || !next) return;
+    const slides = viewport.querySelectorAll(".work-carousel__slide");
+    const step = () => {
+      if (slides.length > 1) return slides[1].offsetLeft - slides[0].offsetLeft;
+      return viewport.clientWidth;
+    };
+    const page = (direction) => {
+      const size = step();
+      const perView = Math.max(1, Math.floor(viewport.clientWidth / size));
+      viewport.scrollBy({ left: direction * perView * size, behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    const update = () => {
+      const max = viewport.scrollWidth - viewport.clientWidth - 2;
+      prev.disabled = viewport.scrollLeft <= 2;
+      next.disabled = viewport.scrollLeft >= max;
+    };
+    if (controls) controls.hidden = false;
+    prev.addEventListener("click", () => page(-1));
+    next.addEventListener("click", () => page(1));
+    viewport.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        page(1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        page(-1);
+      }
+    });
+    let ticking = false;
+    viewport.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          ticking = false;
+          update();
+        });
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  });
+}
+
 function init() {
   try {
     initAnalytics();
@@ -841,6 +898,7 @@ function init() {
   initEstimateModal();
   initGallery();
   initForms();
+  initCarousels();
 }
 
 if (document.readyState === "loading") {
