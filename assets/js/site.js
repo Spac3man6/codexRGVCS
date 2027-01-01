@@ -16,14 +16,16 @@ const siteConfig = {
     "Brownsville",
     "Weslaco"
   ],
-  // Cities that have a dedicated landing page. Pharr and Weslaco have none yet,
-  // so they render as plain text in the footer instead of links.
+  // Cities that have a dedicated landing page. A city missing from this map
+  // renders as plain text in the footer instead of a link.
   cityPages: {
     McAllen: "mcallen.html",
     Edinburg: "edinburg.html",
     Mission: "mission.html",
+    Pharr: "pharr.html",
     Harlingen: "harlingen.html",
-    Brownsville: "brownsville.html"
+    Brownsville: "brownsville.html",
+    Weslaco: "weslaco.html"
   },
   pages: {
     home: "index.html",
@@ -295,7 +297,7 @@ function renderSiteFooter() {
     .map((service) => `<li><a class="footer-link" href="${service.href}">${serviceLabel(service)}</a></li>`)
     .join("");
 
-  // Cities with a landing page become links. Pharr and Weslaco stay plain text.
+  // Cities with a landing page become links; any city without one stays plain text.
   const footerCityItems = siteConfig.serviceArea
     .map((city) => {
       const href = siteConfig.cityPages[city];
